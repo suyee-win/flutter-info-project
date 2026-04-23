@@ -1,0 +1,83 @@
+# ===========================
+# Flutter / Dart
+# ===========================
+**/doc/api/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/build/
+**/coverage/
+
+# Dart generated files
+*.g.dart
+*.freezed.dart
+
+# ===========================
+# Firebase
+# ===========================
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+
+# ===========================
+# iOS
+# ===========================
+**/ios/Flutter/.last_build_id
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Runner.xcworkspace/
+**/*.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
+**/*.xcodeproj/project.xcworkspace/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral/
+
+# ===========================
+# Android
+# ===========================
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+**/android/.gradle/
+**/android/captures/
+**/android/local.properties
+**/android/key.properties
+**/*.jks
+
+# ===========================
+# macOS
+# ===========================
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+**/macos/Flutter/ephemeral/
+
+# ===========================
+# IDE
+# ===========================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+
+# ===========================
+# OS
+# ===========================
+.DS_Store
+Thumbs.db
+
+# ===========================
+# Logs
+# ===========================
+*.log
+
+# ===========================
+# 機密情報（コミットしない）
+# ===========================
+# google-services.json  ← 必要に応じてコメント解除
+# GoogleService-Info.plist  ← 必要に応じてコメント解除

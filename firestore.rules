@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ユーザーがAdminかどうかを確認するヘルパー関数
+    function isAdmin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // 認証済みユーザーかどうか
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // 自分自身のドキュメントか
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // ユーザーコレクション
+    match /users/{uid} {
+      // 自分自身またはAdminのみ読み取り可能
+      allow read: if isOwner(uid) || isAdmin();
+      // Adminのみ書き込み可能（新規作成・更新・削除）
+      allow write: if isAdmin();
+    }
+
+    // インフォメーションコレクション
+    match /informations/{infoId} {
+      // 認証済みユーザーは公開済みのみ読み取り可能
+      allow read: if isAuthenticated() && resource.data.isPublished == true;
+      // Adminは全件読み取り可能
+      allow read: if isAdmin();
+      // Adminのみ書き込み可能
+      allow write: if isAdmin();
+    }
+  }
+}
